@@ -20,7 +20,6 @@
       overflow: hidden;
     }
 
-    /* Halaman Home */
     #home {
       display: flex;
       flex-direction: column;
@@ -33,18 +32,8 @@
       box-sizing: border-box;
     }
 
-    h1 {
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-
-    p {
-      font-size: 15px;
-      color: #555;
-      margin: 8px 0 20px 0;
-      max-width: 400px;
-      text-align: center;
-    }
+    h1 { font-size: 22px; margin-bottom: 10px; }
+    p { font-size: 15px; color: #555; margin: 8px 0 20px 0; max-width: 400px; text-align: center; }
 
     .btn {
       background-color: #0078d7;
@@ -58,10 +47,7 @@
       margin: 10px;
       width: 230px;
     }
-
-    .btn:hover {
-      background-color: #005fa3;
-    }
+    .btn:hover { background-color: #005fa3; }
 
     .header-img {
       width: 220px;
@@ -71,7 +57,6 @@
       margin-bottom: 20px;
     }
 
-    /* Halaman Video & Foto */
     .content-section {
       display: none;
       flex-direction: column;
@@ -118,49 +103,165 @@
       cursor: pointer;
       transition: background 0.3s;
     }
+    .back-btn:hover { background-color: #b92d3a; }
 
-    .back-btn:hover {
-      background-color: #b92d3a;
+    .next-btn {
+      background-color: #28a745;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .next-btn:hover { background-color: #1e7e34; }
+
+    footer { text-align: center; padding: 15px; color: #666; font-size: 14px; }
+
+    /* --- Game Section --- */
+    #game {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      width: 100%;
+      background-image: url('https://j.top4top.io/p_3602gap9d0.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
     }
 
-    footer {
+    #board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-gap: 8px;
+    }
+
+    .cell {
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 40px;
+      font-weight: bold;
+      color: #0078d7;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: transform 0.2s;
+    }
+    .cell:hover { transform: scale(1.05); }
+
+    #status {
+      margin: 15px 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 1px 1px 2px black;
+    }
+
+    /* --- Donasi Section --- */
+    #donasi {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-image: url('https://files.catbox.moe/np9m1d.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+      padding: 20px;
+      box-sizing: border-box;
+      text-shadow: 1px 1px 2px #000;
+    }
+
+    #donasi img {
+      width: 250px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      margin-bottom: 15px;
+    }
+
+    .nomor-dana {
+      font-size: 18px;
+      font-weight: bold;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    /* --- Game Perkalian --- */
+    #quiz {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(to bottom, #0078d7, #004c91);
+      color: white;
       text-align: center;
-      padding: 15px;
-      color: #666;
-      font-size: 14px;
+    }
+
+    #quiz-box {
+      background: rgba(255,255,255,0.95);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      color: #333;
+      width: 300px;
+    }
+
+    #quiz-box input {
+      width: 80%;
+      padding: 10px;
+      font-size: 18px;
+      margin: 10px 0;
+      border: 2px solid #0078d7;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
     }
   </style>
 </head>
 <body>
-  <!-- Halaman Awal -->
+  <!-- HOME -->
   <div id="home">
     <img src="https://c.top4top.io/p_360299as90.jpg" alt="Header" class="header-img">
     <h1>Selamat Datang di Website Bokep</h1>
-    <p>Pencet tombol di bawah untuk menonton video atau melihat foto Bokep.<br><b>By Developer: Azmil Bakhtiar</b></p>
+    <p>Pencet tombol di bawah untuk menonton video, melihat foto, bermain game, atau berdonasi.<br><b>By Developer: Azmil Bakhtiar</b></p>
     <button class="btn" onclick="showSection('videos')">🎬 Tonton Video</button>
     <button class="btn" onclick="showSection('photos')">🖼️ Lihat Foto</button>
+    <button class="btn" onclick="showSection('game')">🎮 Main Game</button>
+    <button class="btn" onclick="showSection('donasi')">💰 Donasi</button>
   </div>
 
-  <!-- Halaman Video -->
+  <!-- VIDEO -->
   <div class="content-section" id="videos">
-    <h1>Daftar Video Pembelajaran</h1>
-
-    <div class="video-card"><video controls src="https://files.catbox.moe/u47e1q.mp4"></video></div>
+    <h1>Daftar Video Bokep</h1>
+        <div class="video-card"><video controls src="https://files.catbox.moe/u47e1q.mp4"></video></div>
     <div class="video-card"><video controls src="https://files.catbox.moe/j87gkz.mp4"></video></div>
     <div class="video-card"><video controls src="https://files.catbox.moe/b1zhjd.mp4"></video></div>
     <div class="video-card"><video controls src="https://files.catbox.moe/unp49a.mp4"></video></div>
     <div class="video-card"><video controls src="https://telegra.ph/file/5c62d66881100db561c9f.mp4"></video></div>
     <div class="video-card"><video controls src="https://telegra.ph/file/0c8d173a9cb44fe54f3d3.mp4"></video></div>
     <div class="video-card"><video controls src="https://telegra.ph/file/b58a5b8177521565c503b.mp4"></video></div>
-
     <button class="back-btn" onclick="goHome()">⬅️ Kembali ke Home</button>
-    <footer>© 2025 Developer: <strong>Azmil</strong></footer>
   </div>
 
-  <!-- Halaman Foto -->
+  <!-- FOTO -->
   <div class="content-section" id="photos">
-    <h1>Galeri Foto</h1>
-
+    <h1>Galeri Hamdang</h1>
     <div class="image-card"><img src="https://telegra.ph/file/34d9348cd0b420eca47e5.jpg" alt="Foto 1"></div>
     <div class="image-card"><img src="https://telegra.ph/file/73c0fecd276c19560133e.jpg" alt="Foto 2"></div>
     <div class="image-card"><img src="https://telegra.ph/file/af029472c3fcf859fd281.jpg" alt="Foto 3"></div>
@@ -169,27 +270,133 @@
     <div class="image-card"><img src="https://telegra.ph/file/85883c0024081ffb551b8.jpg" alt="Foto 6"></div>
     <div class="image-card"><img src="https://telegra.ph/file/d8b79ac5e98796efd9d7d.jpg" alt="Foto 7"></div>
     <div class="image-card"><img src="https://telegra.ph/file/267744a1a8c897b1636b9.jpg" alt="Foto 8"></div>
-
+    <div class="image-card"><img src="https://files.catbox.moe/9kjbwe.jpg" alt="Foto 9"></div>
+    <div class="image-card"><img src="https://files.catbox.moe/g49uqn.jpg" alt="Foto 10"></div>
+    <div class="image-card"><img src="https://files.catbox.moe/xh6syk.jpg" alt="Foto 11"></div>
+    <div class="image-card"><img src="https://files.catbox.moe/m8lpe5.jpg" alt="Foto 12"></div>
+    <div class="image-card"><img src="https://files.catbox.moe/hhwtoo.jpg" alt="Foto 13"></div>
+    <div class="image-card"><img src="https://files.catbox.moe/5ofige.jpg" alt="Foto 14"></div>
     <button class="back-btn" onclick="goHome()">⬅️ Kembali ke Home</button>
-    <footer>© 2025 Developer: <strong>Azmil</strong></footer>
+  </div>
+
+  <!-- GAME TICTACTOE -->
+  <div id="game">
+    <h1>Tic Tac Toe - Lawan Komputer</h1>
+    <div id="status">Giliran Kamu (X)</div>
+    <div id="board"></div>
+    <button class="back-btn" onclick="goHome()">⬅️ Kembali ke Home</button>
+    <button class="next-btn" onclick="showSection('quiz')">➡️ Next Game</button>
+  </div>
+
+  <!-- GAME PERKALIAN -->
+  <div id="quiz">
+    <h1>Game Perkalian Random</h1>
+    <div id="quiz-box">
+      <p id="question"></p>
+      <input type="number" id="answer" placeholder="Jawaban kamu">
+      <button class="btn" onclick="checkAnswer()">Jawab</button>
+      <p id="result"></p>
+    </div>
+    <button class="back-btn" onclick="goHome()">⬅️ Kembali ke Home</button>
+  </div>
+
+  <!-- DONASI -->
+  <div id="donasi">
+    <h1>Dukung Developer ❤️</h1>
+    <p>Kalau kamu suka project ini dan ingin bantu support, kamu bisa berdonasi lewat DANA:</p>
+    <img src="https://files.catbox.moe/zov63i.jpg" alt="QR DANA">
+    <div class="nomor-dana">0895704333683</div>
+    <button class="back-btn" onclick="goHome()">⬅️ Kembali ke Home</button>
   </div>
 
   <script>
-    function showSection(sectionId) {
-      document.getElementById("home").style.display = "none";
-      document.getElementById(sectionId).style.display = "flex";
-      document.body.style.overflow = "auto";
-      document.body.style.height = "auto";
+    function showSection(id) {
+      document.querySelectorAll("#home, .content-section, #game, #quiz, #donasi")
+        .forEach(el => el.style.display = "none");
+      document.getElementById(id).style.display = "flex";
+      document.body.style.overflow = id === "home" ? "hidden" : "auto";
+    }
+    function goHome() { showSection("home"); }
+
+    // --- Game Tic Tac Toe ---
+    const board = document.getElementById("board");
+    const status = document.getElementById("status");
+    let cells = Array(9).fill("");
+    let gameOver = false;
+
+    function renderBoard() {
+      board.innerHTML = "";
+      cells.forEach((val, i) => {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.textContent = val;
+        cell.onclick = () => handleClick(i);
+        board.appendChild(cell);
+      });
     }
 
-    function goHome() {
-      document.getElementById("home").style.display = "flex";
-      document.getElementById("videos").style.display = "none";
-      document.getElementById("photos").style.display = "none";
-      document.body.style.overflow = "hidden";
-      document.body.style.height = "100vh";
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function handleClick(i) {
+      if (cells[i] || gameOver) return;
+      cells[i] = "X";
+      renderBoard();
+      if (checkWinner("X")) return endGame("Kamu Menang!");
+      if (cells.every(c => c)) return endGame("Seri!");
+      computerMove();
     }
+
+    function computerMove() {
+      let empty = cells.map((v, i) => v ? null : i).filter(v => v !== null);
+      let move = empty[Math.floor(Math.random() * empty.length)];
+      cells[move] = "O";
+      renderBoard();
+      if (checkWinner("O")) return endGame("Komputer Menang!");
+      if (cells.every(c => c)) return endGame("Seri!");
+    }
+
+    function checkWinner(p) {
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      return wins.some(combo => combo.every(i => cells[i] === p));
+    }
+
+    function endGame(msg) {
+      gameOver = true;
+      status.textContent = msg;
+      setTimeout(() => {
+        alert(msg);
+        cells = Array(9).fill("");
+        gameOver = false;
+        status.textContent = "Giliran Kamu (X)";
+        renderBoard();
+      }, 300);
+    }
+
+    renderBoard();
+
+    // --- Game Perkalian Random ---
+    let num1, num2;
+    const question = document.getElementById("question");
+    const result = document.getElementById("result");
+    const answer = document.getElementById("answer");
+
+    function generateQuestion() {
+      num1 = Math.floor(Math.random() * 10) + 1;
+      num2 = Math.floor(Math.random() * 10) + 1;
+      question.textContent = `Berapakah ${num1} × ${num2}?`;
+      answer.value = "";
+      result.textContent = "";
+    }
+
+    function checkAnswer() {
+      const userAnswer = parseInt(answer.value);
+      if (userAnswer === num1 * num2) {
+        result.textContent = "✅ Benar! Soal baru muncul...";
+        setTimeout(generateQuestion, 1000);
+      } else {
+        result.textContent = "❌ Salah, coba lagi!";
+      }
+    }
+
+    generateQuestion();
   </script>
 </body>
-</html>
+  </html>
